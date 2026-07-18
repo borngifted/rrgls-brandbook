@@ -7,253 +7,287 @@
 <meta name="description" content="R&R Global Logistics: your trusted freight partner. Reliable, efficient, and innovative freight services across the U.S. and Canada." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;0,900;1,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
-<!-- ===== LOADER ===== -->
+<!-- ===== LOADER (orbiting cargo around counter, Oji-style) ===== -->
 <div class="loader" id="loader">
-  <div class="loader__inner">
-    <div class="loader__logo">R&amp;R<span>GLOBAL LOGISTICS</span></div>
-    <div class="loader__bar"><span id="loaderFill"></span></div>
-    <div class="loader__count"><span id="loaderNum">0</span><i>%</i></div>
+  <div class="loader__orbit">
+    <span class="orb orb--1"><svg viewBox="0 0 40 28"><rect x="1" y="6" width="24" height="16" rx="2" fill="#F23545"/><path d="M25 10h8l5 6v6h-13z" fill="#5EB5E6"/><circle cx="9" cy="23" r="4" fill="#051328"/><circle cx="31" cy="23" r="4" fill="#051328"/></svg></span>
+    <span class="orb orb--2"><svg viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="2" fill="#5EB5E6"/><rect x="14" y="6" width="4" height="20" fill="#fff" opacity=".55"/></svg></span>
+    <span class="orb orb--3"><svg viewBox="0 0 40 28"><rect x="1" y="6" width="24" height="16" rx="2" fill="#75C1DD"/><path d="M25 10h8l5 6v6h-13z" fill="#F23545"/><circle cx="9" cy="23" r="4" fill="#051328"/><circle cx="31" cy="23" r="4" fill="#051328"/></svg></span>
+    <span class="orb orb--4"><svg viewBox="0 0 32 32"><rect x="2" y="8" width="28" height="16" rx="2" fill="#F23545"/><rect x="6" y="12" width="8" height="8" rx="1" fill="#fff" opacity=".6"/></svg></span>
+    <span class="orb orb--5"><svg viewBox="0 0 36 24"><path d="M2 16h24l8-6v10H2z" fill="#5EB5E6"/><circle cx="10" cy="20" r="3.4" fill="#051328"/><circle cx="24" cy="20" r="3.4" fill="#051328"/></svg></span>
+    <span class="orb orb--6"><svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="3" fill="#E4C595"/><path d="M4 12h24" stroke="#A06740" stroke-width="2"/></svg></span>
+    <span class="orb orb--7"><svg viewBox="0 0 40 28"><rect x="1" y="6" width="24" height="16" rx="2" fill="#051328"/><path d="M25 10h8l5 6v6h-13z" fill="#75C1DD"/><circle cx="9" cy="23" r="4" fill="#F23545"/><circle cx="31" cy="23" r="4" fill="#F23545"/></svg></span>
+    <span class="orb orb--8"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="#5EB5E6" stroke-width="3"/><path d="M4 16h24M16 3c-5 4-5 22 0 26M16 3c5 4 5 22 0 26" fill="none" stroke="#5EB5E6" stroke-width="2"/></svg></span>
+    <div class="loader__count"><span id="loaderNum">0</span></div>
   </div>
 </div>
 
 <!-- ===== FIXED UI ===== -->
 <header class="topbar">
-  <a href="#s0" class="brand" data-goto="0">R&amp;R<em>Global Logistics</em></a>
+  <button class="brand" data-goto="0" aria-label="Back to start"><img src="assets/img/logo.png" alt="R&amp;R Global Logistics" /></button>
   <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
 </header>
 
-<nav class="menu" id="menu">
-  <ul id="menuList"></ul>
-</nav>
+<nav class="menu" id="menu"><ul id="menuList"></ul></nav>
 
-<div class="counter">
-  <span class="counter__cur" id="counterCur">01</span>
-  <span class="counter__line"><i id="counterBar"></i></span>
-  <span class="counter__total" id="counterTotal">13</span>
+<!-- page counter + circular progress ring (Oji-style) -->
+<div class="pagenum" aria-hidden="true">
+  <svg class="pagenum__ring" viewBox="0 0 100 100">
+    <circle class="ring-bg" cx="50" cy="50" r="46"/>
+    <circle class="ring-fg" id="ringFg" cx="50" cy="50" r="46"/>
+  </svg>
+  <div class="pagenum__txt"><span id="pageCur">1</span><i>/</i><span id="pageTotal">12</span></div>
 </div>
 
-<div class="scrollcue" id="scrollcue">
-  <span>Scroll to advance</span>
-  <i class="scrollcue__dot"></i>
-</div>
+<!-- scroll-to-advance pill -->
+<button class="scrollcue" id="scrollcue"><svg viewBox="0 0 24 24"><path d="M12 4v14m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scroll to advance</span></button>
 
-<!-- ===== SCREENS ===== -->
-<main id="scroll">
+<!-- ===== SCENES ===== -->
+<main class="stage" id="stage">
 
   <!-- 0 · INTRO -->
-  <section class="screen intro" id="s0" data-label="Intro" data-theme="navy">
-    <div class="bg" data-img="cover"></div>
-    <div class="screen__grad"></div>
-    <div class="screen__content center">
-      <p class="eyebrow reveal">R&amp;R Global Logistics · Brand Book</p>
-      <h1 class="mega reveal">Find comfort<br/>in the trusted hands<br/><span class="accent">of professionals.</span></h1>
-      <p class="lead reveal">Reliable, efficient and innovative freight solutions across the U.S. and Canada — founded in 2017.</p>
+  <section class="scene" data-label="Intro">
+    <div class="scene__inner center">
+      <img class="hero-logo rv" src="assets/img/logo.png" alt="R&amp;R Global Logistics" />
+      <h1 class="hero-title rv">Find comfort in the <b>trusted hands</b><br/>of <span class="red">professionals</span></h1>
+      <p class="hero-sub rv">Reliable · Efficient · Innovative — across the U.S. &amp; Canada</p>
     </div>
+    <!-- vehicle parade (Oji's character parade, freight edition) -->
+    <div class="parade" aria-hidden="true">
+      <span class="veh v1"><svg viewBox="0 0 120 60"><rect x="2" y="14" width="70" height="32" rx="4" fill="#F23545"/><rect x="8" y="20" width="58" height="20" rx="2" fill="#fff" opacity=".18"/><path d="M72 24h26l14 12v10H72z" fill="#5EB5E6"/><rect x="76" y="27" width="12" height="9" rx="1.5" fill="#DDF1FA"/><circle class="wheel" cx="24" cy="48" r="9" fill="#051328"/><circle cx="24" cy="48" r="3.6" fill="#9db2c2"/><circle class="wheel" cx="96" cy="48" r="9" fill="#051328"/><circle cx="96" cy="48" r="3.6" fill="#9db2c2"/></svg></span>
+      <span class="veh v2"><svg viewBox="0 0 110 60"><rect x="2" y="18" width="62" height="28" rx="4" fill="#75C1DD"/><path d="M64 26h22l12 10v10H64z" fill="#051328"/><rect x="68" y="29" width="11" height="8" rx="1.5" fill="#cfe8f5"/><circle class="wheel" cx="20" cy="48" r="8.4" fill="#051328"/><circle cx="20" cy="48" r="3.2" fill="#9db2c2"/><circle class="wheel" cx="86" cy="48" r="8.4" fill="#051328"/><circle cx="86" cy="48" r="3.2" fill="#9db2c2"/></svg></span>
+      <span class="veh v3"><svg viewBox="0 0 120 60"><rect x="2" y="12" width="72" height="34" rx="3" fill="#fff" stroke="#051328" stroke-width="2.5"/><path d="M2 24h72M2 34h72" stroke="#F23545" stroke-width="2.4" opacity=".55"/><path d="M74 24h24l14 12v10H74z" fill="#F23545"/><rect x="78" y="27" width="12" height="9" rx="1.5" fill="#ffd9dd"/><circle class="wheel" cx="26" cy="48" r="9" fill="#051328"/><circle cx="26" cy="48" r="3.6" fill="#9db2c2"/><circle class="wheel" cx="98" cy="48" r="9" fill="#051328"/><circle cx="98" cy="48" r="3.6" fill="#9db2c2"/></svg></span>
+      <span class="veh v4"><svg viewBox="0 0 96 60"><rect x="2" y="26" width="52" height="18" rx="3" fill="#E4C595"/><rect x="8" y="12" width="22" height="14" rx="2" fill="#AF9B7B"/><path d="M54 30h18l10 8v6H54z" fill="#5EB5E6"/><circle class="wheel" cx="18" cy="47" r="8" fill="#051328"/><circle cx="18" cy="47" r="3" fill="#9db2c2"/><circle class="wheel" cx="72" cy="47" r="8" fill="#051328"/><circle cx="72" cy="47" r="3" fill="#9db2c2"/></svg></span>
+      <span class="veh v5"><svg viewBox="0 0 120 60"><rect x="2" y="14" width="70" height="32" rx="4" fill="#051328"/><text x="37" y="35" font-family="Archivo,sans-serif" font-weight="900" font-size="14" fill="#fff" text-anchor="middle">R&amp;R</text><path d="M72 24h26l14 12v10H72z" fill="#75C1DD"/><rect x="76" y="27" width="12" height="9" rx="1.5" fill="#DDF1FA"/><circle class="wheel" cx="24" cy="48" r="9" fill="#F23545"/><circle cx="24" cy="48" r="3.6" fill="#ffd9dd"/><circle class="wheel" cx="96" cy="48" r="9" fill="#F23545"/><circle cx="96" cy="48" r="3.6" fill="#ffd9dd"/></svg></span>
+    </div>
+    <div class="ground" aria-hidden="true"></div>
   </section>
 
-  <!-- 1 · COVER STATEMENT -->
-  <section class="screen" id="s1" data-label="Purpose" data-theme="navy">
-    <div class="bg" data-img="highway"></div>
-    <div class="screen__grad"></div>
-    <div class="screen__content">
-      <span class="num reveal">01</span>
-      <h2 class="title reveal">Rest &amp; Relax.<br/>Your freight is<br/><span class="accent">in expert hands.</span></h2>
-      <p class="body reveal">Welcome to R&amp;R Global Logistics — where you can rest and relax knowing your freight is handled by professionals with over ten years of expertise in freight and logistics solutions.</p>
+  <!-- 1 · PURPOSE -->
+  <section class="scene" data-label="Purpose">
+    <div class="scene__inner split">
+      <div class="txt">
+        <span class="num rv">01</span>
+        <h2 class="title rv">Rest &amp; Relax.<br/>Your freight is in<br/><span class="blue">expert hands.</span></h2>
+        <p class="body rv">Welcome to R&amp;R Global Logistics — where you can rest and relax knowing your freight is handled by professionals with over ten years of expertise in freight and logistics solutions.</p>
+      </div>
+      <div class="art rv" aria-hidden="true">
+        <svg viewBox="0 0 520 360">
+          <circle cx="400" cy="80" r="42" fill="#FBD98E"/>
+          <ellipse cx="120" cy="70" rx="46" ry="16" fill="#DDF1FA"/><ellipse cx="160" cy="82" rx="34" ry="12" fill="#DDF1FA"/>
+          <ellipse cx="330" cy="150" rx="60" ry="14" fill="#EAF6FC"/>
+          <path d="M0 300 Q160 240 300 268 T520 250 V360 H0 Z" fill="#DCE8F0"/>
+          <path d="M0 320 Q180 270 340 292 T520 282 V360 H0 Z" fill="#B9D2E0"/>
+          <path d="M0 336 h520" stroke="#fff" stroke-width="4" stroke-dasharray="26 20"/>
+          <g class="float-y">
+            <rect x="150" y="212" width="150" height="66" rx="6" fill="#F23545"/>
+            <rect x="162" y="224" width="126" height="42" rx="3" fill="#fff" opacity=".16"/>
+            <text x="225" y="252" font-family="Archivo,sans-serif" font-weight="900" font-size="26" fill="#fff" text-anchor="middle">R&amp;R</text>
+            <path d="M300 232h52l28 24v22h-80z" fill="#5EB5E6"/>
+            <rect x="308" y="238" width="24" height="17" rx="2" fill="#DDF1FA"/>
+            <circle class="wheel" cx="192" cy="284" r="17" fill="#051328"/><circle cx="192" cy="284" r="6.5" fill="#9db2c2"/>
+            <circle class="wheel" cx="352" cy="284" r="17" fill="#051328"/><circle cx="352" cy="284" r="6.5" fill="#9db2c2"/>
+          </g>
+        </svg>
+      </div>
     </div>
   </section>
 
   <!-- 2 · ABOUT -->
-  <section class="screen" id="s2" data-label="About" data-theme="blue">
-    <div class="bg" data-img="port"></div>
-    <div class="screen__grad"></div>
-    <div class="screen__content">
-      <span class="num reveal">02</span>
-      <h2 class="title reveal">Your Trusted<br/><span class="accent">Freight Partner</span></h2>
-      <div class="cols">
-        <p class="body reveal">Founded in 2017, R&amp;R has established itself as a trusted partner and leader in providing reliable, efficient and innovative freight services across the U.S. and Canada.</p>
-        <p class="body reveal">We excel in freight brokerage — specializing in all modes of transportation, route optimization and real-time tracking — delivering reliable, cost-effective logistics solutions with advanced technology.</p>
+  <section class="scene" data-label="About">
+    <div class="scene__inner split">
+      <div class="txt">
+        <span class="num rv">02</span>
+        <h2 class="title rv">Your Trusted<br/><span class="red">Freight Partner</span></h2>
+        <p class="body rv">Founded in 2017, R&amp;R has established itself as a trusted partner and leader in reliable, efficient and innovative freight services across the U.S. and Canada.</p>
+        <p class="body rv">We excel in freight brokerage — all modes of transportation, route optimization and real-time tracking — delivering cost-effective solutions with advanced technology.</p>
+      </div>
+      <div class="art rv" aria-hidden="true">
+        <svg viewBox="0 0 520 400">
+          <path d="M70 90 L200 60 L330 70 L430 50 L470 120 L440 200 L470 260 L380 320 L260 300 L180 340 L90 280 L60 180 Z" fill="#DDF1FA" stroke="#75C1DD" stroke-width="3"/>
+          <path class="route r1" d="M120 220 Q240 110 400 130" fill="none" stroke="#F23545" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 12"/>
+          <path class="route r2" d="M150 260 Q280 300 420 220" fill="none" stroke="#5EB5E6" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 12"/>
+          <path class="route r3" d="M200 140 Q300 210 380 290" fill="none" stroke="#AF9B7B" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 12"/>
+          <g class="pin p1"><circle cx="120" cy="220" r="12" fill="#F23545"/><circle cx="120" cy="220" r="5" fill="#fff"/></g>
+          <g class="pin p2"><circle cx="400" cy="130" r="12" fill="#F23545"/><circle cx="400" cy="130" r="5" fill="#fff"/></g>
+          <g class="pin p3"><circle cx="420" cy="220" r="12" fill="#5EB5E6"/><circle cx="420" cy="220" r="5" fill="#fff"/></g>
+          <g class="pin p4"><circle cx="380" cy="290" r="12" fill="#051328"/><circle cx="380" cy="290" r="5" fill="#fff"/></g>
+          <g class="pin p5"><circle cx="200" cy="140" r="12" fill="#5EB5E6"/><circle cx="200" cy="140" r="5" fill="#fff"/></g>
+          <text x="260" y="385" font-family="Manrope,sans-serif" font-weight="700" font-size="17" fill="#40506b" text-anchor="middle">U.S. &amp; Canada · since 2017</text>
+        </svg>
       </div>
     </div>
   </section>
 
   <!-- 3 · CORE SERVICES -->
-  <section class="screen tall" id="s3" data-label="Core Services" data-theme="navy">
-    <div class="bg" data-img="fleet"></div>
-    <div class="screen__grad"></div>
-    <div class="screen__content wide">
-      <span class="num reveal">03</span>
-      <h2 class="title reveal">Core Services</h2>
-      <div class="cards">
-        <article class="card reveal"><h3>Van</h3><p>Transport general freight and smaller shipments, ensuring timely deliveries and flexibility.</p></article>
-        <article class="card reveal"><h3>Reefer</h3><p>Perishable goods transported under strict temperature regulations, preserving quality and compliance.</p></article>
-        <article class="card reveal"><h3>Rail</h3><p>Leverage rail transportation to efficiently move large volumes of goods over long distances.</p></article>
-        <article class="card reveal"><h3>Warehousing</h3><p>Trusted facilities offering secure storage and inventory management for seamless distribution and fulfillment.</p></article>
-        <article class="card reveal"><h3>Oversize</h3><p>Skilled in managing oversized shipments, including obtaining necessary permits and escorts.</p></article>
-        <article class="card reveal"><h3>Flatbed</h3><p>Expertise in transporting large, heavy and specialized commodities with a fleet for diverse cargo.</p></article>
-        <article class="card reveal"><h3>Drayage</h3><p>Efficient container freight movement and transloading from strategically located facilities.</p></article>
-        <article class="card reveal"><h3>LTL</h3><p>Shipments consolidated efficiently, reducing costs while maintaining timely, exceptional service.</p></article>
-        <article class="card reveal"><h3>Expedited</h3><p>Reliability and speed — an extensive carrier network meets critical deadlines without compromise.</p></article>
+  <section class="scene" data-label="Core Services">
+    <div class="scene__inner wide">
+      <span class="num rv">03</span>
+      <h2 class="title rv">Core Services</h2>
+      <div class="cards g3">
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><rect x="1" y="6" width="30" height="20" rx="3" fill="#F23545"/><path d="M31 12h9l6 7v7H31z" fill="#5EB5E6"/><circle cx="11" cy="28" r="5" fill="#051328"/><circle cx="38" cy="28" r="5" fill="#051328"/></svg></i><h3>Van</h3><p>General freight and smaller shipments — timely deliveries with flexibility.</p></article>
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><rect x="1" y="6" width="30" height="20" rx="3" fill="#5EB5E6"/><path d="M16 10v12M10 13l6 3 6-3M10 19l6-3 6 3M16 10l-3-2m3 2l3-2M16 22l-3 2m3-2l3 2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M31 12h9l6 7v7H31z" fill="#F23545"/><circle cx="11" cy="28" r="5" fill="#051328"/><circle cx="38" cy="28" r="5" fill="#051328"/></svg></i><h3>Reefer</h3><p>Perishables under strict temperature control — quality and compliance preserved.</p></article>
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><rect x="2" y="8" width="20" height="14" rx="2" fill="#75C1DD"/><rect x="24" y="8" width="20" height="14" rx="2" fill="#F23545"/><path d="M0 26h48" stroke="#051328" stroke-width="3"/><circle cx="8" cy="26" r="4" fill="#051328"/><circle cx="17" cy="26" r="4" fill="#051328"/><circle cx="30" cy="26" r="4" fill="#051328"/><circle cx="39" cy="26" r="4" fill="#051328"/></svg></i><h3>Rail</h3><p>Move large volumes efficiently over long distances by rail.</p></article>
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><path d="M4 16L24 4l20 12v14H4z" fill="#E4C595"/><rect x="12" y="18" width="10" height="12" fill="#A06740"/><rect x="27" y="18" width="12" height="7" fill="#fff" opacity=".7"/></svg></i><h3>Warehousing</h3><p>Secure storage and inventory management for seamless distribution.</p></article>
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><rect x="2" y="18" width="34" height="8" rx="2" fill="#051328"/><rect x="6" y="6" width="26" height="12" rx="2" fill="#F23545"/><path d="M36 20h7l4 4v2h-11z" fill="#5EB5E6"/><circle cx="10" cy="29" r="4" fill="#051328"/><circle cx="28" cy="29" r="4" fill="#051328"/><circle cx="41" cy="29" r="4" fill="#051328"/></svg></i><h3>Oversize</h3><p>Oversized shipments managed end-to-end — permits and escorts included.</p></article>
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><rect x="2" y="20" width="32" height="6" rx="2" fill="#75C1DD"/><rect x="8" y="10" width="9" height="10" fill="#F23545"/><rect x="19" y="12" width="9" height="8" fill="#051328"/><path d="M34 20h8l4 5v1H34z" fill="#F23545"/><circle cx="10" cy="29" r="4" fill="#051328"/><circle cx="28" cy="29" r="4" fill="#051328"/><circle cx="41" cy="29" r="4" fill="#051328"/></svg></i><h3>Flatbed</h3><p>Large, heavy and specialized commodities — a fleet for diverse cargo.</p></article>
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><rect x="4" y="8" width="40" height="16" rx="2" fill="#5EB5E6"/><path d="M12 8v16M20 8v16M28 8v16M36 8v16" stroke="#fff" stroke-width="2" opacity=".55"/><circle cx="14" cy="28" r="4" fill="#051328"/><circle cx="34" cy="28" r="4" fill="#051328"/></svg></i><h3>Drayage</h3><p>Container movement and transloading from strategic facilities.</p></article>
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><rect x="4" y="14" width="12" height="12" rx="2" fill="#F23545"/><rect x="18" y="8" width="12" height="18" rx="2" fill="#75C1DD"/><rect x="32" y="17" width="12" height="9" rx="2" fill="#E4C595"/></svg></i><h3>LTL</h3><p>Efficient consolidation — lower costs, timely, exceptional service.</p></article>
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><circle cx="20" cy="17" r="13" fill="none" stroke="#051328" stroke-width="3"/><path d="M20 9v8l6 4" fill="none" stroke="#F23545" stroke-width="3" stroke-linecap="round"/><path d="M36 10l8-3M38 17h9M36 24l8 3" stroke="#5EB5E6" stroke-width="3" stroke-linecap="round"/></svg></i><h3>Expedited</h3><p>Speed and reliability — critical deadlines met without compromise.</p></article>
       </div>
     </div>
   </section>
 
-  <!-- 4 · SHIPPER SOLUTIONS -->
-  <section class="screen" id="s4" data-label="Solutions" data-theme="gold">
-    <div class="bg" data-img="warehouse"></div>
-    <div class="screen__grad"></div>
-    <div class="screen__content">
-      <span class="num reveal">04</span>
-      <h2 class="title reveal">Comprehensive<br/><span class="accent">Shipper Solutions</span></h2>
-      <p class="body reveal">We take great pride in delivering premium freight management. Beyond standard services, we tailor solutions that optimize your supply chain, lower costs and maximize efficiency.</p>
+  <!-- 4 · SOLUTIONS -->
+  <section class="scene" data-label="Solutions">
+    <div class="scene__inner">
+      <span class="num rv">04</span>
+      <h2 class="title rv">Comprehensive<br/><span class="blue">Shipper Solutions</span></h2>
+      <p class="body rv">We go beyond standard freight services — tailored solutions that optimize your supply chain, lower costs and maximize efficiency.</p>
       <div class="stats">
-        <div class="stat reveal"><b>$250K</b><span>Cargo insurance — 2.5× the $100K industry standard, plus errors &amp; omissions coverage.</span></div>
-        <div class="stat reveal"><b>API + EDI</b><span>Supply-chain optimization through integrated technologies.</span></div>
-        <div class="stat reveal"><b>U.S. + CA</b><span>Immediate access to a wide network of carriers across the U.S. and Canada.</span></div>
+        <div class="stat rv"><i class="cicon big"><svg viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-6.5 18-16 22C14.5 40 8 32 8 22V10z" fill="#5EB5E6"/><path d="M16 24l6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>$250K</b><span>Cargo insurance — 2.5× the industry standard, plus errors &amp; omissions coverage.</span></div>
+        <div class="stat rv"><i class="cicon big"><svg viewBox="0 0 48 48"><circle cx="18" cy="18" r="9" fill="none" stroke="#F23545" stroke-width="4"/><circle cx="34" cy="32" r="9" fill="none" stroke="#051328" stroke-width="4"/><path d="M24 22l4 5" stroke="#AF9B7B" stroke-width="4" stroke-linecap="round"/></svg></i><b>API + EDI</b><span>Supply-chain optimization through integrated technologies.</span></div>
+        <div class="stat rv"><i class="cicon big"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="#75C1DD" stroke-width="4"/><path d="M6 24h36M24 6c-7 6-7 30 0 36M24 6c7 6 7 30 0 36" fill="none" stroke="#75C1DD" stroke-width="3"/><circle cx="33" cy="15" r="5" fill="#F23545"/></svg></i><b>U.S. + CA</b><span>Immediate access to a wide carrier network across the U.S. and Canada.</span></div>
       </div>
     </div>
   </section>
 
-  <!-- 5 · TECH SAVES MONEY -->
-  <section class="screen tall" id="s5" data-label="Savings" data-theme="blue">
-    <div class="bg" data-img="data"></div>
-    <div class="screen__grad"></div>
-    <div class="screen__content wide">
-      <span class="num reveal">05</span>
-      <h2 class="title reveal">How Our Technology<br/><span class="accent">Saves Companies Money</span></h2>
-      <div class="cards three">
-        <article class="card reveal"><h3>Transportation Efficiency</h3><p>Transport is ~50.3% of logistics budgets. Optimized routes and a vast carrier network significantly reduce these costs.</p></article>
-        <article class="card reveal"><h3>Advanced Technology</h3><p>Compare shipping costs and transit times efficiently — reducing the need for costly freight forwarders.</p></article>
-        <article class="card reveal"><h3>Competitive Rates</h3><p>Proprietary rate-matrix software analyzes rate and capacity data across serviced lanes.</p></article>
-        <article class="card reveal"><h3>Negotiated Rates</h3><p>Strong carrier relationships save up to <b>20%</b> on shipping costs versus standard rates.</p></article>
-        <article class="card reveal"><h3>Time Savings</h3><p>We handle the logistics — clients save an average of <b>10 hours/week</b> in labour costs.</p></article>
-        <article class="card reveal"><h3>Reduced Overhead</h3><p>Outsourcing cuts staffing and system costs — reduce overhead by <b>15%</b>.</p></article>
-        <article class="card reveal"><h3>Fewer Damages</h3><p>Proper handling and timely delivery — a <b>25%</b> decrease in damage and late-delivery costs.</p></article>
-        <article class="card reveal"><h3>Better Inventory</h3><p>Optimized schedules cut inventory holding costs by <b>12%</b>.</p></article>
+  <!-- 5 · SAVINGS -->
+  <section class="scene" data-label="Savings">
+    <div class="scene__inner wide">
+      <span class="num rv">05</span>
+      <h2 class="title rv">How Our Technology<br/><span class="red">Saves Companies Money</span></h2>
+      <div class="cards g4">
+        <article class="card rv"><h3>Transportation Efficiency</h3><p>Transport is ~50.3% of logistics budgets — optimized routes and a vast network cut it down.</p></article>
+        <article class="card rv"><h3>Advanced Technology</h3><p>Compare costs and transit times instantly — no costly freight forwarders.</p></article>
+        <article class="card rv"><h3>Competitive Rates</h3><p>Proprietary rate-matrix software analyzes rate and capacity data across lanes.</p></article>
+        <article class="card rv"><h3>Negotiated Rates</h3><p>Save up to <b>20%</b> on shipping versus standard rates.</p></article>
+        <article class="card rv"><h3>Time Savings</h3><p>Clients save an average of <b>10 hrs/week</b> in labour costs.</p></article>
+        <article class="card rv"><h3>Reduced Overhead</h3><p>Cut overhead by <b>15%</b> — no in-house logistics team needed.</p></article>
+        <article class="card rv"><h3>Fewer Damages</h3><p><b>25%</b> decrease in damage and late-delivery costs.</p></article>
+        <article class="card rv"><h3>Better Inventory</h3><p><b>12%</b> reduction in inventory holding costs.</p></article>
       </div>
     </div>
   </section>
 
-  <!-- 6 · TECH INTEGRATION I -->
-  <section class="screen" id="s6" data-label="Technology I" data-theme="navy">
-    <div class="bg" data-img="portal"></div>
-    <div class="screen__grad"></div>
-    <div class="screen__content wide">
-      <span class="num reveal">06</span>
-      <h2 class="title reveal">Technology Integration</h2>
-      <p class="body reveal">One portal, complete visibility — powered by R&amp;R Global Logistics software.</p>
-      <div class="cards">
-        <article class="card reveal"><h3>GPS Tracking</h3><p>Track the exact location of all active loads, loaded or empty, on a detailed map with real-time updates.</p></article>
-        <article class="card reveal"><h3>Access Documentation</h3><p>Documents auto-linked to each load. View Proof of Delivery and more through the portal.</p></article>
-        <article class="card reveal"><h3>Dropped Containers</h3><p>Monitor container locations as they arrive, depart or are dropped off — no constant follow-ups.</p></article>
-        <article class="card reveal"><h3>Accounts Payable</h3><p>Preview potential charges before invoicing — eliminate surprises and reduce delays.</p></article>
+  <!-- 6 · TECH I -->
+  <section class="scene" data-label="Technology I">
+    <div class="scene__inner wide">
+      <span class="num rv">06</span>
+      <h2 class="title rv">Technology Integration</h2>
+      <p class="body rv">One portal, complete visibility — powered by R&amp;R Global Logistics software.</p>
+      <div class="cards g4">
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><circle cx="24" cy="14" r="10" fill="none" stroke="#F23545" stroke-width="3.6"/><path d="M24 30c-4-6-8-9.5-8-16a8 8 0 0116 0c0 6.5-4 10-8 16z" fill="#F23545"/><circle cx="24" cy="14" r="3.6" fill="#fff"/></svg></i><h3>GPS Tracking</h3><p>Track every active load on a detailed live map, loaded or empty.</p></article>
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><rect x="10" y="2" width="24" height="30" rx="3" fill="#DDF1FA" stroke="#5EB5E6" stroke-width="2.6"/><path d="M16 10h16M16 16h16M16 22h10" stroke="#051328" stroke-width="2.6" stroke-linecap="round"/></svg></i><h3>Documentation</h3><p>Docs auto-linked to each load — Proof of Delivery in the portal.</p></article>
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><rect x="4" y="10" width="30" height="14" rx="2" fill="#75C1DD"/><path d="M10 10v14M16 10v14M22 10v14M28 10v14" stroke="#fff" stroke-width="2" opacity=".5"/><path d="M38 12l6 5-6 5" fill="none" stroke="#F23545" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h3>Dropped Containers</h3><p>Monitor arrivals, departures and drops — no follow-up calls.</p></article>
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><rect x="6" y="4" width="26" height="26" rx="3" fill="#fff" stroke="#051328" stroke-width="2.6"/><path d="M12 12h14M12 18h14M12 24h8" stroke="#AF9B7B" stroke-width="2.6" stroke-linecap="round"/><circle cx="38" cy="24" r="8" fill="#F23545"/><text x="38" y="28.4" font-family="Archivo,sans-serif" font-weight="800" font-size="11" fill="#fff" text-anchor="middle">$</text></svg></i><h3>Accounts Payable</h3><p>Preview charges before invoicing — zero surprises.</p></article>
       </div>
     </div>
   </section>
 
-  <!-- 7 · TECH INTEGRATION II -->
-  <section class="screen" id="s7" data-label="Technology II" data-theme="blue">
-    <div class="bg" data-img="network"></div>
-    <div class="screen__grad"></div>
-    <div class="screen__content wide">
-      <span class="num reveal">07</span>
-      <h2 class="title reveal">Technology Integration<br/><span class="accent">— continued</span></h2>
-      <div class="cards">
-        <article class="card reveal"><h3>Load Status Updates</h3><p>Real-time updates on Vessel ETA or Pick-Up Appointments — customers can self-update too.</p></article>
-        <article class="card reveal"><h3>View &amp; Send Quotes</h3><p>A one-stop Quotes section for viewing and sending quotes — faster and more efficient.</p></article>
-        <article class="card reveal"><h3>Reporting</h3><p>Key reports like the Aging Report and Load Master Report — comprehensive views in a few clicks.</p></article>
-        <article class="card reveal"><h3>Per Diem &amp; Demurrage</h3><p>Review, invoice and dispute with proof — reduce per-diem and demurrage costs by up to <b>30%</b>.</p></article>
+  <!-- 7 · TECH II -->
+  <section class="scene" data-label="Technology II">
+    <div class="scene__inner wide">
+      <span class="num rv">07</span>
+      <h2 class="title rv">Technology Integration<br/><span class="blue">— continued</span></h2>
+      <div class="cards g4">
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><circle cx="17" cy="17" r="13" fill="none" stroke="#5EB5E6" stroke-width="3.4"/><path d="M17 9v8l5 4" fill="none" stroke="#051328" stroke-width="3" stroke-linecap="round"/><path d="M34 8l8 4-8 4z" fill="#F23545"/></svg></i><h3>Load Status Updates</h3><p>Real-time Vessel ETA and Pick-Up updates — self-service included.</p></article>
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><rect x="4" y="6" width="28" height="20" rx="3" fill="#DDF1FA" stroke="#5EB5E6" stroke-width="2.4"/><path d="M10 13h16M10 19h10" stroke="#051328" stroke-width="2.4" stroke-linecap="round"/><path d="M34 16l8 6-8 4z" fill="#F23545"/></svg></i><h3>View &amp; Send Quotes</h3><p>A one-stop Quotes section — faster, more efficient.</p></article>
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><rect x="6" y="18" width="7" height="12" rx="1.5" fill="#75C1DD"/><rect x="16" y="10" width="7" height="20" rx="1.5" fill="#F23545"/><rect x="26" y="14" width="7" height="16" rx="1.5" fill="#051328"/><path d="M36 12l6-6" stroke="#AF9B7B" stroke-width="3" stroke-linecap="round"/><circle cx="43" cy="5" r="3.4" fill="#AF9B7B"/></svg></i><h3>Reporting</h3><p>Aging Report, Load Master Report — comprehensive views in clicks.</p></article>
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><circle cx="24" cy="17" r="14" fill="none" stroke="#F23545" stroke-width="3.4"/><path d="M24 9v16M19 13h7a4 4 0 010 8h-7" fill="none" stroke="#051328" stroke-width="2.8" stroke-linecap="round"/></svg></i><h3>Per Diem &amp; Demurrage</h3><p>Review, invoice, dispute with proof — costs down up to <b>30%</b>.</p></article>
       </div>
     </div>
   </section>
 
   <!-- 8 · TESTIMONIALS -->
-  <section class="screen tall" id="s8" data-label="Testimonials" data-theme="gold">
-    <div class="bg" data-img="trust"></div>
-    <div class="screen__grad"></div>
-    <div class="screen__content wide">
-      <span class="num reveal">08</span>
-      <h2 class="title reveal">Client Testimonials</h2>
+  <section class="scene" data-label="Testimonials">
+    <div class="scene__inner wide">
+      <span class="num rv">08</span>
+      <h2 class="title rv">Client <span class="red">Testimonials</span></h2>
       <div class="quotes">
-        <figure class="quote reveal"><blockquote>Working with R&amp;R has been a game-changer. Their team is incredibly responsive and always goes the extra mile. The integration of Port Pro TMS gives us real-time visibility and peace of mind. I can't recommend them enough!</blockquote><figcaption>Maricella T. — Operations Manager, Imaex Trading</figcaption></figure>
-        <figure class="quote reveal"><blockquote>R&amp;R has consistently exceeded our expectations. They understand the unique challenges we face and provide tailored solutions. The transparency and communication throughout are top-notch.</blockquote><figcaption>David Shi — Operations Manager, BY International</figcaption></figure>
-        <figure class="quote reveal"><blockquote>From initial quote to final delivery, their professionalism and attention to detail were evident. Port Pro let us track our shipment in real time — a huge plus. We'll definitely continue to work with them!</blockquote><figcaption>Ladson Hancock — Transportation Manager, Savannah Port Services</figcaption></figure>
-        <figure class="quote reveal"><blockquote>I appreciate the reliability and efficiency R&amp;R brings. Their team understands the complexities of transporting solar equipment and ensures everything runs smoothly. I have full confidence in their capabilities.</blockquote><figcaption>Chris Rountree — Regional Sales Manager, Bitumar Inc</figcaption></figure>
-        <figure class="quote reveal"><blockquote>R&amp;R has become our go-to freight brokerage. Their commitment to customer service is unparalleled. Port Pro has made managing our logistics effortless. Highly recommend!</blockquote><figcaption>Desiree A. Rodriguez — Transportation Admin, Phoenix Metals Company</figcaption></figure>
+        <figure class="quote rv"><blockquote>Working with R&amp;R has been a game-changer. Incredibly responsive — Port Pro TMS gives us real-time visibility and peace of mind. Can't recommend them enough!</blockquote><figcaption>Maricella T. — Operations Manager, Imaex Trading</figcaption></figure>
+        <figure class="quote rv"><blockquote>R&amp;R has consistently exceeded our expectations. Tailored solutions, top-notch transparency and communication throughout.</blockquote><figcaption>David Shi — Operations Manager, BY International</figcaption></figure>
+        <figure class="quote rv"><blockquote>From quote to delivery, professionalism and attention to detail were evident. Port Pro real-time tracking was a huge plus. We'll continue working with them!</blockquote><figcaption>Ladson Hancock — Transportation Manager, Savannah Port Services</figcaption></figure>
+        <figure class="quote rv"><blockquote>They understand the complexities of transporting solar equipment and keep everything running smoothly. Full confidence in their capabilities.</blockquote><figcaption>Chris Rountree — Regional Sales Manager, Bitumar Inc</figcaption></figure>
+        <figure class="quote rv"><blockquote>Our go-to freight brokerage. Unparalleled customer service — Port Pro makes logistics effortless. Highly recommend!</blockquote><figcaption>Desiree A. Rodriguez — Transportation Admin, Phoenix Metals Company</figcaption></figure>
       </div>
     </div>
   </section>
 
   <!-- 9 · GOVERNMENT -->
-  <section class="screen" id="s9" data-label="Government" data-theme="navy">
-    <div class="bg" data-img="gov"></div>
-    <div class="screen__grad"></div>
-    <div class="screen__content wide">
-      <span class="num reveal">09</span>
-      <h2 class="title reveal">Government Contracting</h2>
-      <div class="cards">
-        <article class="card reveal"><h3>Diverse Portfolio</h3><p>Contracts awarded at federal, state and local levels — reflecting our adaptability across a wide range of logistical needs.</p></article>
-        <article class="card reveal"><h3>Key Projects</h3><p>DOD carrier managing rental and transport of conex shipping containers to naval bases; dedicated FEMA transportation for disaster response and recovery.</p></article>
-        <article class="card reveal"><h3>Specialized Services</h3><p>Emergency response logistics, distribution of essential supplies, and infrastructure support during natural disasters.</p></article>
-        <article class="card reveal"><h3>Proven Track Record</h3><p><b>90%</b> improvement in delivery times, 3 government projects managed, and consistently positive agency feedback.</p></article>
+  <section class="scene" data-label="Government">
+    <div class="scene__inner wide">
+      <span class="num rv">09</span>
+      <h2 class="title rv">Government <span class="blue">Contracting</span></h2>
+      <div class="cards g4">
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><path d="M6 14L24 4l18 10z" fill="#051328"/><path d="M9 14h30v14H9z" fill="#DDF1FA"/><path d="M13 16v10M20 16v10M28 16v10M35 16v10" stroke="#75C1DD" stroke-width="3"/><rect x="6" y="28" width="36" height="4" rx="1" fill="#051328"/></svg></i><h3>Diverse Portfolio</h3><p>Federal, state and local contracts — adaptability across a wide range of needs.</p></article>
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><rect x="4" y="12" width="26" height="14" rx="2" fill="#5EB5E6"/><path d="M9 12v14M15 12v14M21 12v14" stroke="#fff" stroke-width="2" opacity=".5"/><path d="M32 6h12v6H32zM34 12h8v14h-8z" fill="#F23545"/></svg></i><h3>Key Projects</h3><p>DOD conex container transport to naval bases; dedicated FEMA disaster-response carrier.</p></article>
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><path d="M24 3l5 9 10 2-7 7 2 10-10-5-10 5 2-10-7-7 10-2z" fill="#E4C595" stroke="#AF9B7B" stroke-width="2"/></svg></i><h3>Specialized Services</h3><p>Emergency logistics, essential supplies, infrastructure support in disasters.</p></article>
+        <article class="card rv"><i class="cicon"><svg viewBox="0 0 48 34"><path d="M6 28L18 14l8 7L42 4" fill="none" stroke="#F23545" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 4h9v9" fill="none" stroke="#F23545" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h3>Proven Track Record</h3><p><b>90%</b> better delivery times, 3 projects managed, consistently positive feedback.</p></article>
       </div>
     </div>
   </section>
 
   <!-- 10 · TEAM -->
-  <section class="screen tall" id="s10" data-label="Team" data-theme="blue">
-    <div class="bg" data-img="team"></div>
-    <div class="screen__grad"></div>
-    <div class="screen__content wide">
-      <span class="num reveal">10</span>
-      <h2 class="title reveal">Meet the Team</h2>
-      <p class="lead reveal">Together, We Deliver Excellence.</p>
+  <section class="scene" data-label="Team">
+    <div class="scene__inner wide">
+      <span class="num rv">10</span>
+      <h2 class="title rv">Meet the <span class="red">Team</span></h2>
+      <p class="body rv">Together, We Deliver Excellence.</p>
       <div class="team">
-        <article class="member reveal">
-          <div class="member__ph">JR</div>
+        <article class="member rv">
+          <span class="avatar"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="48" fill="#FFE1E4"/><circle cx="48" cy="38" r="16" fill="#F23545"/><path d="M20 84c4-16 15-24 28-24s24 8 28 24z" fill="#051328"/></svg></span>
           <h3>Jade Rush</h3><span class="role">CEO</span>
-          <p>The visionary behind R&amp;R with over 9 years in freight brokerage. A passion for innovation and customer satisfaction has led the company to become a trusted partner worldwide.</p>
+          <p>The visionary behind R&amp;R — 9+ years in freight brokerage. Innovation and customer satisfaction have made the company a trusted partner worldwide.</p>
         </article>
-        <article class="member reveal">
-          <div class="member__ph">JA</div>
+        <article class="member rv">
+          <span class="avatar"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="48" fill="#DDF1FA"/><circle cx="48" cy="38" r="16" fill="#5EB5E6"/><path d="M20 84c4-16 15-24 28-24s24 8 28 24z" fill="#051328"/></svg></span>
           <h3>Jerry Alexandre</h3><span class="role">COO</span>
-          <p>Our Chief Operating Officer streamlines operations and optimizes logistics. With 9 years in operations management, Jerry's expertise in supply-chain efficiency drives our commitment to excellence.</p>
+          <p>9 years in operations management — supply-chain efficiency and team leadership drive our commitment to excellence and swift market adaptation.</p>
         </article>
-        <article class="member reveal">
-          <div class="member__ph">ML</div>
+        <article class="member rv">
+          <span class="avatar"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="48" fill="#F3EBDD"/><circle cx="48" cy="38" r="16" fill="#AF9B7B"/><path d="M20 84c4-16 15-24 28-24s24 8 28 24z" fill="#051328"/></svg></span>
           <h3>Marianne Landrito</h3><span class="role">Operations Manager</span>
-          <p>The backbone of day-to-day operations. Marianne coordinates freight movements and oversees the operational team to ensure seamless execution and reliability.</p>
+          <p>The backbone of day-to-day operations — coordinating freight movements and the operations team for seamless, reliable execution.</p>
         </article>
       </div>
     </div>
   </section>
 
   <!-- 11 · CONTACT -->
-  <section class="screen" id="s11" data-label="Contact" data-theme="navy">
-    <div class="bg" data-img="dusk"></div>
-    <div class="screen__grad"></div>
-    <div class="screen__content">
-      <span class="num reveal">11</span>
-      <h2 class="title reveal">Let's move<br/><span class="accent">your freight forward.</span></h2>
+  <section class="scene" data-label="Contact">
+    <div class="scene__inner">
+      <span class="num rv">11</span>
+      <h2 class="title rv">Let's move your<br/><span class="blue">freight forward.</span></h2>
       <div class="contact">
-        <div class="contact__item reveal"><span>Phone</span><a href="tel:6789264139">678-926-4139</a></div>
-        <div class="contact__item reveal"><span>Email</span><a href="mailto:jade@rrgls.com">jade@rrgls.com</a> · <a href="mailto:jerry@rrgls.com">jerry@rrgls.com</a></div>
-        <div class="contact__item reveal"><span>Website</span><a href="https://www.rrgls.com" target="_blank" rel="noopener">www.rrgls.com</a></div>
-        <div class="contact__item reveal"><span>Address</span><address>3729 Main Street, Atlanta, GA 30337</address></div>
+        <div class="contact__item rv"><span>Phone</span><a href="tel:6789264139">678-926-4139</a></div>
+        <div class="contact__item rv"><span>Email</span><a href="mailto:jade@rrgls.com">jade@rrgls.com</a> · <a href="mailto:jerry@rrgls.com">jerry@rrgls.com</a></div>
+        <div class="contact__item rv"><span>Website</span><a href="https://www.rrgls.com" target="_blank" rel="noopener">www.rrgls.com</a></div>
+        <div class="contact__item rv"><span>Address</span><address>3729 Main Street, Atlanta, GA 30337</address></div>
       </div>
-      <footer class="foot reveal">© <span id="yr"></span> R&amp;R Global Logistics · Your Trusted Freight Partner</footer>
+      <footer class="foot rv">© <span id="yr"></span> R&amp;R Global Logistics · Your Trusted Freight Partner</footer>
+    </div>
+    <div class="skyline" aria-hidden="true">
+      <svg viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice">
+        <rect x="60" y="90" width="60" height="110" fill="#C9DCE8"/><rect x="140" y="50" width="46" height="150" fill="#B9D2E0"/><rect x="200" y="110" width="70" height="90" fill="#D6E6EF"/>
+        <rect x="300" y="70" width="52" height="130" fill="#C9DCE8"/><rect x="370" y="30" width="60" height="170" fill="#AFC9D9"/><rect x="450" y="95" width="44" height="105" fill="#D6E6EF"/>
+        <rect x="520" y="55" width="66" height="145" fill="#B9D2E0"/><circle cx="553" cy="42" r="16" fill="#AFC9D9"/>
+        <rect x="610" y="85" width="52" height="115" fill="#C9DCE8"/><rect x="680" y="40" width="58" height="160" fill="#AFC9D9"/>
+        <rect x="760" y="100" width="64" height="100" fill="#D6E6EF"/><rect x="850" y="60" width="50" height="140" fill="#B9D2E0"/>
+        <rect x="920" y="90" width="70" height="110" fill="#C9DCE8"/><rect x="1010" y="45" width="56" height="155" fill="#AFC9D9"/><rect x="1090" y="105" width="60" height="95" fill="#D6E6EF"/>
+        <g class="skytruck"><rect x="-90" y="168" width="52" height="22" rx="3" fill="#F23545"/><path d="M-38 174h16l9 9v7h-25z" fill="#5EB5E6"/><circle cx="-74" cy="192" r="6" fill="#051328"/><circle cx="-22" cy="192" r="6" fill="#051328"/></g>
+        <path d="M0 200h1200" stroke="#9db2c2" stroke-width="3"/>
+      </svg>
     </div>
   </section>
 
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

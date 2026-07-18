@@ -1,126 +1,186 @@
-/* ============ R&R GLOBAL LOGISTICS — BRAND BOOK ============ */
+/* ============ R&R GLOBAL LOGISTICS — BRAND BOOK ============
+   Oji-style engine: fixed viewport, wheel/touch input drives a
+   virtual timeline. Active scene zooms toward the viewer and
+   dissolves while the next fades in beneath.                    */
 document.getElementById('yr').textContent = new Date().getFullYear();
 
-const screens = Array.from(document.querySelectorAll('.screen'));
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scenes  = Array.from(document.querySelectorAll('.scene'));
+const N       = scenes.length;
+const reduce  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- LOADER ---------- */
-(function loader(){
-  const el   = document.getElementById('loader');
-  const fill = document.getElementById('loaderFill');
-  const num  = document.getElementById('loaderNum');
-  let p = 0;
-  const tick = setInterval(() => {
-    p += Math.random() * 12 + 4;
-    if (p >= 100){ p = 100; clearInterval(tick); setTimeout(done, 350); }
-    num.textContent = Math.floor(p);
-    fill.style.width = p + '%';
-  }, 130);
-  function done(){
-    el.classList.add('done');
-    document.body.classList.add('loaded');
-    startReveal(screens[0]);          // reveal intro immediately
-  }
-})();
+/* stagger delays for reveal children of each scene */
+scenes.forEach(sc => {
+  sc.querySelectorAll('.rv').forEach((el, i) => el.style.setProperty('--d', (0.08 + i * 0.07).toFixed(2) + 's'));
+});
 
-/* ---------- SMOOTH SCROLL (Lenis) ---------- */
-let lenis = null;
-if (!reduce && window.Lenis){
-  lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
-  function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
-  requestAnimationFrame(raf);
-  if (window.ScrollTrigger){
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-  }
-}
-function goTo(i){
-  const target = document.getElementById('s' + i) || screens[i];
-  if (!target) return;
-  if (lenis) lenis.scrollTo(target, { duration: 1.3 });
-  else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-}
-
-/* ---------- REVEALS + PARALLAX (GSAP) ---------- */
-function startReveal(screen){
-  screen.querySelectorAll('.reveal').forEach((el, i) => {
-    setTimeout(() => el.classList.add('in'), 90 * i);
-  });
-}
-if (window.ScrollTrigger){
-  gsap.registerPlugin(ScrollTrigger);
-  screens.forEach(sc => {
-    // staggered reveal of children as the screen enters
-    ScrollTrigger.create({
-      trigger: sc, start: 'top 72%',
-      onEnter: () => stagger(sc),
-    });
-    // parallax on the background layer
-    const bg = sc.querySelector('.bg');
-    if (bg && !reduce){
-      gsap.fromTo(bg, { yPercent: -8 }, {
-        yPercent: 8, ease: 'none',
-        scrollTrigger: { trigger: sc, start: 'top bottom', end: 'bottom top', scrub: true }
-      });
-    }
-  });
-}
-function stagger(sc){
-  const items = sc.querySelectorAll('.reveal:not(.in)');
-  items.forEach((el, i) => setTimeout(() => el.classList.add('in'), 80 * i));
-}
-
-/* ---------- PROGRESS COUNTER ---------- */
-const curEl = document.getElementById('counterCur');
-const barEl = document.getElementById('counterBar');
-const totalEl = document.getElementById('counterTotal');
-totalEl.textContent = String(screens.length).padStart(2, '0');
-const pad = n => String(n).padStart(2, '0');
-
-let active = 0;
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting){
-      active = screens.indexOf(e.target);
-      curEl.textContent = pad(active + 1);
-      barEl.style.width = ((active + 1) / screens.length * 100) + '%';
-      setActiveMenu(active);
-    }
-  });
-}, { threshold: 0.55 });
-screens.forEach(s => io.observe(s));
-
-/* ---------- SCROLL CUE ---------- */
-const cue = document.getElementById('scrollcue');
-window.addEventListener('scroll', () => {
-  if (window.scrollY > window.innerHeight * 0.4) cue.classList.add('hide');
-  else cue.classList.remove('hide');
-}, { passive: true });
+/* ---------- PAGE COUNTER ---------- */
+const pageCur   = document.getElementById('pageCur');
+const pageTotal = document.getElementById('pageTotal');
+const ringFg    = document.getElementById('ringFg');
+const RING_C    = 2 * Math.PI * 46;
+pageTotal.textContent = N;
+ringFg.style.strokeDasharray = RING_C;
 
 /* ---------- MENU ---------- */
-const menu = document.getElementById('menu');
+const menu     = document.getElementById('menu');
 const menuList = document.getElementById('menuList');
-const toggle = document.getElementById('menuToggle');
-screens.forEach((s, i) => {
+const toggle   = document.getElementById('menuToggle');
+scenes.forEach((s, i) => {
   const li = document.createElement('li');
-  const b = document.createElement('button');
-  b.innerHTML = `<i>${pad(i + 1)}</i>${s.dataset.label || 'Screen ' + i}`;
+  const b  = document.createElement('button');
+  b.innerHTML = `<i>${String(i + 1).padStart(2, '0')}</i>${s.dataset.label}`;
   b.addEventListener('click', () => { closeMenu(); goTo(i); });
   li.appendChild(b);
   menuList.appendChild(li);
 });
 const menuBtns = Array.from(menuList.querySelectorAll('button'));
-function setActiveMenu(i){ menuBtns.forEach((b, k) => b.classList.toggle('active', k === i)); }
 function openMenu(){ menu.classList.add('open'); toggle.classList.add('open'); }
 function closeMenu(){ menu.classList.remove('open'); toggle.classList.remove('open'); }
 toggle.addEventListener('click', () => menu.classList.contains('open') ? closeMenu() : openMenu());
-document.querySelectorAll('[data-goto]').forEach(el =>
-  el.addEventListener('click', e => { e.preventDefault(); goTo(+el.dataset.goto); }));
+document.querySelector('.brand').addEventListener('click', () => { closeMenu(); goTo(0); });
 
-/* ---------- KEYBOARD NAV ---------- */
+const cue = document.getElementById('scrollcue');
+cue.addEventListener('click', () => goTo(Math.min(Math.round(progress) + 1, N - 1)));
+
+/* ================= ENGINE ================= */
+let progress = 0;          // rendered position on the timeline (float, 0..N-1)
+let target   = 0;          // where input wants us to be
+let snapTimer = null;
+let lastDir  = 1;          // last input direction (for direction-biased snapping)
+let started  = false;      // becomes true when the loader finishes
+
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+function goTo(i){ target = clamp(i, 0, N - 1); scheduleSnapCancel(); }
+
+/* input → target */
+function addDelta(d){
+  if (!started || menu.classList.contains('open')) return;
+  if (d) lastDir = d > 0 ? 1 : -1;
+  target = clamp(target + d, 0, N - 1);
+  scheduleSnap();
+}
+/* snap in the direction of travel: even a single wheel notch advances a scene */
+function scheduleSnap(){
+  clearTimeout(snapTimer);
+  snapTimer = setTimeout(() => {
+    target = clamp(lastDir > 0 ? Math.ceil(target - 0.12) : Math.floor(target + 0.12), 0, N - 1);
+  }, 260);
+}
+function scheduleSnapCancel(){ clearTimeout(snapTimer); }
+
+/* wheel — allow inner scrollable areas to consume first */
+window.addEventListener('wheel', e => {
+  if (reduce) return;
+  const scrollable = (e.target instanceof Element) ? e.target.closest('.scene__inner') : null;
+  if (scrollable && scrollable.scrollHeight > scrollable.clientHeight + 4){
+    const down  = e.deltaY > 0;
+    const canGo = down
+      ? scrollable.scrollTop + scrollable.clientHeight < scrollable.scrollHeight - 2
+      : scrollable.scrollTop > 2;
+    if (canGo) return;            // let the inner area scroll natively
+  }
+  e.preventDefault();
+  addDelta(e.deltaY * 0.0024);
+}, { passive: false });
+
+/* touch */
+let touchY = null;
+window.addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, { passive: true });
+window.addEventListener('touchmove', e => {
+  if (reduce || touchY === null) return;
+  const y  = e.touches[0].clientY;
+  addDelta((touchY - y) * 0.004);
+  touchY = y;
+  e.preventDefault();
+}, { passive: false });
+window.addEventListener('touchend', () => { touchY = null; });
+
+/* keyboard */
 window.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeMenu();
-  if (e.key === 'ArrowDown' || e.key === 'PageDown'){ e.preventDefault(); goTo(Math.min(active + 1, screens.length - 1)); }
-  if (e.key === 'ArrowUp'   || e.key === 'PageUp'){   e.preventDefault(); goTo(Math.max(active - 1, 0)); }
+  if (e.key === 'Escape') return closeMenu();
+  if (reduce) return;
+  if (['ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); goTo(Math.round(target) + 1); }
+  if (['ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); goTo(Math.round(target) - 1); }
+  if (e.key === 'Home'){ e.preventDefault(); goTo(0); }
+  if (e.key === 'End'){ e.preventDefault(); goTo(N - 1); }
 });
+
+/* ---------- RENDER LOOP ---------- */
+const EASE_OUT = t => 1 - Math.pow(1 - t, 2);
+let lastCur = -1;
+
+function render(){
+  scenes.forEach((sc, i) => {
+    const d = progress - i;                    // <0 incoming · 0 current · >0 outgoing
+    if (d <= -1 || d >= 1){
+      sc.classList.remove('on', 'active');
+      sc.style.opacity = 0;
+      return;
+    }
+    sc.classList.add('on');
+    sc.classList.toggle('active', Math.abs(d) < 0.5);
+    if (d >= 0){
+      /* outgoing: zoom toward viewer + dissolve (the Oji move) */
+      const t = EASE_OUT(d);
+      sc.style.transform = `scale(${1 + t * 0.9})`;
+      sc.style.opacity   = clamp(1 - d * 1.6, 0, 1);
+      sc.style.pointerEvents = d > 0.4 ? 'none' : '';
+      sc.style.zIndex = 2;
+    } else {
+      /* incoming: sits beneath, gently sharpening into place */
+      const t = 1 + d;                         // 0→1 as it arrives
+      sc.style.transform = `scale(${0.94 + t * 0.06})`;
+      sc.style.opacity   = clamp(t * 1.25, 0, 1);
+      sc.style.pointerEvents = 'none';
+      sc.style.zIndex = 1;
+    }
+  });
+
+  /* counter + ring */
+  const cur = clamp(Math.round(progress), 0, N - 1);
+  if (cur !== lastCur){
+    lastCur = cur;
+    pageCur.textContent = cur + 1;
+    menuBtns.forEach((b, k) => b.classList.toggle('active', k === cur));
+  }
+  ringFg.style.strokeDashoffset = RING_C * (1 - (N === 1 ? 1 : progress / (N - 1)));
+
+  /* cue */
+  cue.classList.toggle('hide', progress > 0.12);
+}
+
+let lastTickAt = 0;
+function tick(){
+  lastTickAt = performance.now();
+  progress += (target - progress) * 0.085;
+  if (Math.abs(target - progress) < 0.0004) progress = target;
+  render();
+  requestAnimationFrame(tick);
+}
+/* watchdog: keep the engine alive if rAF stalls (backgrounded tab etc.) */
+setInterval(() => {
+  if (started && !reduce && performance.now() - lastTickAt > 120){
+    progress += (target - progress) * 0.3;
+    if (Math.abs(target - progress) < 0.0004) progress = target;
+    render();
+  }
+}, 100);
+
+/* ---------- LOADER ---------- */
+(function loader(){
+  const el  = document.getElementById('loader');
+  const num = document.getElementById('loaderNum');
+  let p = 0;
+  const iv = setInterval(() => {
+    p += Math.random() * 10 + 3;
+    if (p >= 100){ p = 100; clearInterval(iv); setTimeout(done, 420); }
+    num.textContent = Math.floor(p);
+  }, 110);
+  function done(){
+    el.classList.add('done');
+    started = true;
+    scenes[0].classList.add('on', 'active');
+    if (!reduce) requestAnimationFrame(tick);
+    else scenes.forEach(s => s.classList.add('on', 'active'));
+  }
+})();
