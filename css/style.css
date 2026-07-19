@@ -157,20 +157,20 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
   background:var(--navy);color:#fff;font-weight:800;
   padding:.04em .18em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;
 }
-.art svg{width:100%;height:auto;display:block}
+.art svg,.art img{width:100%;height:auto;display:block}
 .art--hero{max-height:74vh}
-.art--hero svg{max-height:74vh;width:auto;margin:0 auto}
+.art--hero svg,.art--hero img{max-height:74vh;width:auto;margin:0 auto}
 /* illustration art is static (like the deck) — motion comes from transitions, reveals, and the parade */
 
 /* ---------- VEHICLE PARADE (cover bottom) ---------- */
 .parade{position:absolute;left:0;right:0;bottom:9vh;height:60px;pointer-events:none;z-index:3}
-.veh{position:absolute;bottom:0;left:0;width:106px;animation:drive 28s linear infinite}
-.veh svg{width:100%;height:auto;display:block}
-.veh.v1{animation-delay:0s}
-.veh.v2{width:92px;animation-delay:-5.6s}
-.veh.v3{animation-delay:-11.2s}
-.veh.v4{width:80px;animation-delay:-16.8s}
-.veh.v5{animation-delay:-22.4s}
+.veh{position:absolute;bottom:-6px;left:0;width:150px;animation:drive 28s linear infinite}
+.veh svg,.veh img{width:100%;height:auto;display:block}
+.veh.v1{animation-delay:0s}                 /* maroon semi */
+.veh.v2{width:58px;animation-delay:-5.6s}   /* red car */
+.veh.v3{width:96px;animation-delay:-11.2s}  /* swoosh truck */
+.veh.v4{width:62px;animation-delay:-16.8s}  /* white van */
+.veh.v5{width:128px;animation-delay:-22.4s} /* maroon semi (smaller) */
 @keyframes drive{
   from{transform:translateX(-140px)}
   to{transform:translateX(calc(100vw + 40px))}
@@ -294,7 +294,7 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
 .contact__item a,.contact__item address{display:block;font-size:.9rem;font-style:normal;font-weight:600;color:var(--navy);line-height:1.5}
 .contact__item a:hover{color:var(--red)}
 .foot{margin-top:2.2rem;font-size:.76rem;color:#8fa0b5}
-.art--contact{max-width:520px}
+.art--contact{max-width:400px;margin:0 auto}
 
 /* ---------- COMPACT MODE (short viewports) ---------- */
 @media(max-height:840px){
