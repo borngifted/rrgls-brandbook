@@ -164,7 +164,7 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
 
 /* ---------- VEHICLE PARADE (cover bottom) ---------- */
 .parade{position:absolute;left:0;right:0;bottom:9vh;height:60px;pointer-events:none;z-index:3}
-.veh{position:absolute;bottom:0;width:106px;animation:drive 28s linear infinite}
+.veh{position:absolute;bottom:0;left:0;width:106px;animation:drive 28s linear infinite}
 .veh svg{width:100%;height:auto;display:block}
 .veh.v1{animation-delay:0s}
 .veh.v2{width:92px;animation-delay:-5.6s}
@@ -343,5 +343,7 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
   .scene{position:relative;inset:auto;visibility:visible;opacity:1;min-height:100vh}
   .rv{opacity:1;transform:none;transition:none}
   .orb,.orb svg,.veh,.scrollcue svg{animation:none}
+  /* parked lineup when animations are off */
+  .veh.v1{left:4vw}.veh.v2{left:24vw}.veh.v3{left:46vw}.veh.v4{left:68vw}.veh.v5{left:88vw}
   .pagenum,.scrollcue{display:none}
 }
