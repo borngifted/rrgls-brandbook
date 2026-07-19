@@ -158,9 +158,27 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
   padding:.04em .18em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;
 }
 .art svg{width:100%;height:auto;display:block}
-.art--hero{max-height:82vh}
-.art--hero svg{max-height:82vh;width:auto;margin:0 auto}
-/* art is static (like the deck) — motion comes from scene transitions and reveals */
+.art--hero{max-height:74vh}
+.art--hero svg{max-height:74vh;width:auto;margin:0 auto}
+/* illustration art is static (like the deck) — motion comes from transitions, reveals, and the parade */
+
+/* ---------- VEHICLE PARADE (cover bottom) ---------- */
+.parade{position:absolute;left:0;right:0;bottom:9vh;height:60px;pointer-events:none;z-index:3}
+.veh{position:absolute;bottom:0;width:106px;animation:drive 28s linear infinite}
+.veh svg{width:100%;height:auto;display:block}
+.veh.v1{animation-delay:0s}
+.veh.v2{width:92px;animation-delay:-5.6s}
+.veh.v3{animation-delay:-11.2s}
+.veh.v4{width:80px;animation-delay:-16.8s}
+.veh.v5{animation-delay:-22.4s}
+@keyframes drive{
+  from{transform:translateX(-140px)}
+  to{transform:translateX(calc(100vw + 40px))}
+}
+.ground{
+  position:absolute;left:0;right:0;bottom:calc(9vh - 5px);height:3px;z-index:2;
+  background:repeating-linear-gradient(90deg,#C9D2DA 0 34px,transparent 34px 58px);
+}
 
 /* about art */
 .art--city{max-width:480px;margin-top:1.4rem}
@@ -324,6 +342,6 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
   .stage{position:static}
   .scene{position:relative;inset:auto;visibility:visible;opacity:1;min-height:100vh}
   .rv{opacity:1;transform:none;transition:none}
-  .orb,.orb svg,.scrollcue svg{animation:none}
+  .orb,.orb svg,.veh,.scrollcue svg{animation:none}
   .pagenum,.scrollcue{display:none}
 }
