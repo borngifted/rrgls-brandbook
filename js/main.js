@@ -158,11 +158,12 @@ function tick(){
   requestAnimationFrame(tick);
 }
 /* watchdog: keep the engine alive if rAF stalls (backgrounded tab etc.) */
+let lastRendered = -1;
 setInterval(() => {
   if (started && !reduce && performance.now() - lastTickAt > 120){
     progress += (target - progress) * 0.3;
     if (Math.abs(target - progress) < 0.0004) progress = target;
-    render();
+    if (progress !== lastRendered){ render(); lastRendered = progress; }
   }
 }, 100);
 
@@ -170,17 +171,21 @@ setInterval(() => {
 (function loader(){
   const el  = document.getElementById('loader');
   const num = document.getElementById('loaderNum');
-  let p = 0;
+  const DURATION = 1600;                       // time-based: immune to background-tab throttling
+  const t0 = performance.now();
   const iv = setInterval(() => {
-    p += Math.random() * 10 + 3;
-    if (p >= 100){ p = 100; clearInterval(iv); setTimeout(done, 420); }
+    const p = Math.min(100, ((performance.now() - t0) / DURATION) * 100);
     num.textContent = Math.floor(p);
-  }, 110);
+    if (p >= 100){ clearInterval(iv); setTimeout(done, 420); }
+  }, 90);
   function done(){
     el.classList.add('done');
     started = true;
-    scenes[0].classList.add('on', 'active');
-    if (!reduce) requestAnimationFrame(tick);
+    /* deep link: ?scene=N (1-based) jumps straight to a scene */
+    const q = parseInt(new URLSearchParams(location.search).get('scene'), 10);
+    if (q >= 1 && q <= N){ progress = target = q - 1; }
+    scenes[Math.round(progress)].classList.add('on', 'active');
+    if (!reduce){ render(); requestAnimationFrame(tick); }
     else scenes.forEach(s => s.classList.add('on', 'active'));
   }
 })();
